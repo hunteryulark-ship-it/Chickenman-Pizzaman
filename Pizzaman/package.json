@@ -1,0 +1,21 @@
+{
+  "name": "pizzaman-pdacms",
+  "version": "1.0.0",
+  "description": "Physical and Digital Access Control Management System for Pizzaman Chickenman",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py || python3 app.py || py app.py",
+    "dev": "python app.py || python3 app.py || py app.py",
+    "install-deps": "pip install -r requirements.txt || pip3 install -r requirements.txt",
+    "setup": "npm run install-deps"
+  },
+  "keywords": [
+    "flask",
+    "security",
+    "access-control",
+    "python"
+  ],
+  "author": "Annan Francis Owusu",
+  "license": "ISC",
+  "dependencies": {}
+}

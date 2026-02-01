@@ -1,0 +1,23 @@
+2026-01-09 23:15:25 | admin | Failed Login | Invalid credentials
+2026-01-09 23:15:56 | cashier01 | Failed Login | Invalid credentials
+2026-01-09 23:24:46 | rider01 | Failed Login | Invalid OTP
+2026-01-09 23:25:02 | admin01 | Login Success | User logged in successfully
+2026-01-09 23:42:18 | rider01 | Login Success | User logged in successfully
+2026-01-09 23:42:31 | rider01 | Logout | User logged out
+2026-01-09 23:51:41 | admin01 | Login Success | User logged in successfully
+2026-01-10 00:02:13 | rider01 | Failed Login | Invalid OTP
+2026-01-10 00:02:31 | admin01 | Login Success | User logged in successfully
+2026-01-10 00:03:07 | admin01 | Logout | User logged out
+2026-01-10 00:03:27 | admin01 | Login Success | User logged in successfully
+2026-01-10 00:03:51 | admin01 | Logout | User logged out
+2026-01-10 00:04:18 | cashier01 | Login Success | User logged in successfully
+2026-01-10 00:04:30 | cashier01 | Logout | User logged out
+2026-01-10 00:04:45 | admin01 | Login Success | User logged in successfully
+2026-01-12 15:22:47 | admin01 | Login Success | User logged in successfully
+2026-01-12 15:23:00 | admin01 | Logout | User logged out
+2026-01-12 15:23:11 | cashier01 | Login Success | User logged in successfully
+2026-01-31 15:55:16 | admin01 | Login Success | User logged in successfully
+2026-01-31 15:55:44 | admin01 | Logout | User logged out
+2026-01-31 22:35:42 | admin01 | Failed Login | Invalid OTP
+2026-01-31 22:35:52 | admin01 | Login Success | User logged in successfully
+2026-01-31 22:36:03 | admin01 | Logout | User logged out

@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row animate-fade-in">
+    <!-- Header -->
+    <div class="col-12 mb-4">
+        <div class="d-flex justify-content-between align-items-center bg-white p-4 rounded shadow-sm">
+            <div>
+                <h2 class="fw-bold text-dark mb-0">Dashboard</h2>
+                <p class="text-muted mb-0">Welcome back, {{ user }}!</p>
+            </div>
+            <div>
+                <span class="badge bg-light text-dark border p-2">
+                    <i class="fas fa-clock me-1"></i> {{ role }} Session Active
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats / Quick Actions -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-shield-virus text-primary me-2"></i>Phishing Threat Monitor</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">Verify external links to ensure they are official Pizzaman channels.</p>
+                <div class="input-group mb-3">
+                    <input type="text" id="domainInput" class="form-control" placeholder="e.g. https://www.pizzamanchickenman.com/">
+                    <button class="btn btn-primary" type="button" onclick="checkDomain()">
+                        <i class="fas fa-search me-1"></i> Check
+                    </button>
+                </div>
+                <div id="phishingResult" class="alert d-none rounded-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-server text-success me-2"></i>System Health</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3 p-2 rounded bg-light">
+                    <span><i class="fas fa-cash-register text-secondary me-2"></i>POS Terminals</span>
+                    <span class="badge bg-success rounded-pill"><i class="fas fa-check me-1"></i>SECURE</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3 p-2 rounded bg-light">
+                    <span><i class="fas fa-truck text-secondary me-2"></i>Delivery Fleet</span>
+                    <span class="badge bg-success rounded-pill"><i class="fas fa-check me-1"></i>ACTIVE</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center p-2 rounded bg-light">
+                    <span><i class="fas fa-database text-secondary me-2"></i>Data Integrity</span>
+                    <span class="badge bg-success rounded-pill"><i class="fas fa-check me-1"></i>NORMAL</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Section: Incident Logs -->
+    {% if role == 'Admin' %}
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-clipboard-list text-danger me-2"></i>Security Incident Logs</h5>
+                <span class="badge bg-secondary">Admin Only</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="bg-light text-muted">
+                            <tr>
+                                <th class="ps-4">Timestamp</th>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for incident in incidents|reverse %}
+                            <tr>
+                                <td class="ps-4 text-muted small">{{ incident.timestamp }}</td>
+                                <td class="fw-bold">{{ incident.user }}</td>
+                                <td>
+                                    {% if 'Unauthorized' in incident.type or 'Phishing' in incident.type or 'Failed' in incident.type %}
+                                        <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3">
+                                            {{ incident.type }}
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3">
+                                            {{ incident.type }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-muted">{{ incident.details }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <i class="fas fa-folder-open fa-2x mb-3 d-block opacity-50"></i>
+                                    No incidents recorded yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function checkDomain() {
+    const domain = document.getElementById('domainInput').value;
+    const resultDiv = document.getElementById('phishingResult');
+    
+    if (!domain) return;
+
+    // Show loading
+    resultDiv.className = 'alert alert-info mt-3 d-block';
+    resultDiv.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Analyzing domain reputation...';
+
+    try {
+        const response = await fetch('/api/check-domain', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ domain: domain })
+        });
+        
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        
+        const data = await response.json();
+        
+        resultDiv.className = 'alert mt-3 d-block animate-fade-in';
+        if (data.status === 'safe') {
+            resultDiv.classList.add('alert-success');
+            resultDiv.innerHTML = `<i class="fas fa-check-circle me-2"></i> ${data.message}`;
+        } else {
+            resultDiv.classList.add('alert-danger');
+            resultDiv.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i> ${data.message}`;
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        resultDiv.className = 'alert alert-secondary mt-3 d-block';
+        resultDiv.textContent = 'Error checking domain.';
+    }
+}
+</script>
+{% endblock %}

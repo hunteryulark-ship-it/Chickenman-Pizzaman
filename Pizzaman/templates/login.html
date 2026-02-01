@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="login-container animate-fade-in">
+    <div class="login-card shadow-lg">
+        <div class="login-header">
+            <div class="mb-3">
+                <i class="fas fa-shield-alt fa-3x text-danger"></i>
+            </div>
+            <h3>System Login</h3>
+            <p class="text-muted">Enter credentials to access PDACMS</p>
+        </div>
+
+        <form action="{{ url_for('login') }}" method="POST">
+            <div class="mb-4">
+                <label class="form-label text-muted fw-bold small">USERNAME</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="fas fa-user text-muted"></i></span>
+                    <input type="text" name="username" class="form-control border-start-0 ps-0" required placeholder="Enter username">
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label text-muted fw-bold small">PASSWORD</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="fas fa-lock text-muted"></i></span>
+                    <input type="password" name="password" class="form-control border-start-0 ps-0" required placeholder="Enter password">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-3 shadow-sm">
+                LOG IN <i class="fas fa-arrow-right ms-2"></i>
+            </button>
+        </form>
+
+        <div class="mt-4 pt-3 border-top">
+            <p class="text-center small text-muted mb-3">DEMO CREDENTIALS</p>
+            <div class="d-flex justify-content-between text-center small">
+                <div class="p-2 bg-light rounded" style="cursor: pointer;" onclick="fillCreds('admin01', 'Admin@456')">
+                    <i class="fas fa-user-shield text-danger d-block mb-1"></i>
+                    <strong>Admin</strong>
+                </div>
+                <div class="p-2 bg-light rounded" style="cursor: pointer;" onclick="fillCreds('cashier01', 'Cashier@123')">
+                    <i class="fas fa-cash-register text-success d-block mb-1"></i>
+                    <strong>Cashier</strong>
+                </div>
+                <div class="p-2 bg-light rounded" style="cursor: pointer;" onclick="fillCreds('rider01', 'Rider@789')">
+                    <i class="fas fa-motorcycle text-info d-block mb-1"></i>
+                    <strong>Rider</strong>
+                </div>
+            </div>
+            <p class="text-center text-muted x-small mt-2" style="font-size: 0.75rem;">(Click icon to auto-fill)</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function fillCreds(user, pass) {
+        document.querySelector('input[name="username"]').value = user;
+        document.querySelector('input[name="password"]').value = pass;
+    }
+</script>
+{% endblock %}
